@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>서연이 전용 리락쿠마 쉼터 🐻</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FFF8E7;
+      --bg-butter: #FDECC8;
+      --bear-brown: #8B572A;
+      --bear-dark: #523118;
+      --bear-light: #B87B44;
+      --ear-yellow: #FFD24C;
+      --honey: #F3A738;
+      --blush: #F7A1A1;
+      --card-bg: rgba(255, 253, 246, 0.94);
+      --border-soft: #E9D2AD;
+      --text-main: #4A2E1B;
+      --text-sub: #826249;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Gowun Dodum', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-cream);
+      /* 리락쿠마 얼굴 & 발바닥 & 꿀단지 패턴 배경 */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg opacity='0.22'%3E%3Ccircle cx='30' cy='30' r='11' fill='%238B572A'/%3E%3Ccircle cx='30' cy='30' r='6' fill='%23FFD24C'/%3E%3Ccircle cx='70' cy='30' r='11' fill='%238B572A'/%3E%3Ccircle cx='70' cy='30' r='6' fill='%23FFD24C'/%3E%3Cellipse cx='50' cy='50' rx='26' ry='21' fill='%238B572A'/%3E%3Cellipse cx='50' cy='55' rx='10' ry='7.5' fill='%23FFFDF6'/%3E%3Ccircle cx='39' cy='48' r='2.3' fill='%233A2010'/%3E%3Ccircle cx='61' cy='48' r='2.3' fill='%233A2010'/%3E%3Cellipse cx='50' cy='53' rx='2.6' ry='1.8' fill='%233A2010'/%3E%3Cpath d='M50 54.8 L47.5 57.5 M50 54.8 L52.5 57.5' stroke='%233A2010' stroke-width='1.4' stroke-linecap='round'/%3E%3Ccircle cx='140' cy='128' r='9' fill='%23D69E66'/%3E%3Ccircle cx='127' cy='116' r='4.2' fill='%23D69E66'/%3E%3Ccircle cx='140' cy='111' r='4.2' fill='%23D69E66'/%3E%3Ccircle cx='153' cy='116' r='4.2' fill='%23D69E66'/%3E%3Ccircle cx='138' cy='45' r='4' fill='%23FFD24C'/%3E%3Ccircle cx='42' cy='138' r='4.5' fill='%23F7A1A1'/%3E%3Cpath d='M138 35 L140 42 L147 44 L140 46 L138 53 L136 46 L129 44 L136 42 Z' fill='%23F3A738' opacity='0.6'/%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.65;
+      padding: 16px 14px 54px;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* 손글씨 포인트 */
+    .hand {
+      font-family: 'Gaegu', cursive;
+    }
+
+    /* 공통 카드 */
+    .card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 20px 18px;
+      box-shadow: 0 8px 0 rgba(184, 123, 68, 0.13), 0 14px 28px rgba(139, 87, 42, 0.08);
+      position: relative;
+      backdrop-filter: blur(4px);
+    }
+
+    /* 상단 퍼센트 & 카운터 카드 */
+    .top-bar-card {
+      padding: 18px 18px 20px;
+      background: linear-gradient(180deg, #FFFDF5 0%, #FFF5DC 100%);
+    }
+
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .site-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFF0C2;
+      border: 1.8px solid #EBC172;
+      color: var(--bear-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .dday-pill {
+      background: var(--bear-brown);
+      color: #FFFDF6;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-family: 'Gaegu', cursive;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      box-shadow: 0 3px 0 #5E3919;
+    }
+
+    .percent-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .percent-label {
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+
+    .percent-num {
+      font-family: 'Gaegu', cursive;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--bear-brown);
+      line-height: 1;
+    }
+
+    .progress-track {
+      position: relative;
+      height: 24px;
+      background: #F4E4C8;
+      border: 2px solid #DFC195;
+      border-radius: 999px;
+      overflow: visible;
+      margin: 14px 0 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #FFD24C,
+        #FFD24C 10px,
+        #F8BC42 10px,
+        #F8BC42 20px
+      );
+      transition: width 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      min-width: 14px;
+    }
+
+    .progress-bear-pin {
+      position: absolute;
+      right: -15px;
+      top: 50%;
+      transform: translateY(-54%);
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 2px 3px rgba(82, 49, 24, 0.25));
+      transition: transform 0.3s ease;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .time-box {
+      background: #FFFDF8;
+      border: 1.8px solid #EED9B7;
+      border-radius: 16px;
+      padding: 8px 4px 7px;
+      text-align: center;
+    }
+
+    .time-val {
+      font-family: 'Gaegu', cursive;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--bear-dark);
+      line-height: 1.05;
+    }
+
+    .time-unit {
+      font-size: 11.5px;
+      color: var(--text-sub);
+    }
+
+    .date-range-note {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    /* 메인 리락쿠마 무드룸 */
+    .bear-stage {
+      text-align: center;
+      padding: 20px 16px 18px;
+      background:
+        radial-gradient(circle at 50% 42%, #FFF9E6 0%, #FCEACA 75%, #F8DFB4 100%);
+      overflow: hidden;
+    }
+
+    .bear-speech {
+      position: relative;
+      background: #FFFDF8;
+      border: 2px solid #E6C799;
+      border-radius: 22px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      font-size: 15px;
+      color: var(--bear-dark);
+      box-shadow: 0 4px 10px rgba(139, 87, 42, 0.07);
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: keep-all;
+    }
+
+    .bear-speech::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 16px;
+      height: 16px;
+      background: #FFFDF8;
+      border-right: 2px solid #E6C799;
+      border-bottom: 2px solid #E6C799;
+    }
+
+    .bear-canvas-wrap {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      margin: 4px 0 6px;
+      transition: transform 0.2s ease;
+    }
+
+    .bear-canvas-wrap:active {
+      transform: scale(0.95);
+    }
+
+    .bear-svg {
+      width: 245px;
+      height: 210px;
+      overflow: visible;
+    }
+
+    .bear-bounce {
+      animation: bearFloat 3.4s ease-in-out infinite;
+    }
+
+    @keyframes bearFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .bear-happy-jump {
+      animation: bearJump 1.1s ease-in-out infinite;
+    }
+
+    @keyframes bearJump {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      35% { transform: translateY(-10px) rotate(-2deg); }
+      70% { transform: translateY(-4px) rotate(2deg); }
+    }
+
+    .tap-hint {
+      font-size: 12px;
+      color: #9A724B;
+      margin-bottom: 12px;
+    }
+
+    .mood-steps {
+      display: flex;
+      justify-content: space-between;
+      gap: 5px;
+      background: rgba(255, 253, 248, 0.72);
+      border: 1.5px dashed #DFBE8F;
+      border-radius: 18px;
+      padding: 6px;
+    }
+
+    .mood-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      border-radius: 13px;
+      padding: 6px 2px;
+      font-family: inherit;
+      font-size: 11px;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .mood-btn span.emo {
+      font-size: 15px;
+    }
+
+    .mood-btn.active {
+      background: #FFE499;
+      color: var(--bear-dark);
+      font-weight: 700;
+      box-shadow: 0 2px 0 #DFB451;
+    }
+
+    .preview-reset {
+      display: none;
+      margin-top: 9px;
+      border: none;
+      background: #8B572A;
+      color: #FFFDF6;
+      font-family: inherit;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preview-reset.show {
+      display: inline-block;
+    }
+
+    /* 마음 안정화 고민 구슬 & 포춘쿠키 */
+    .orb-card {
+      text-align: center;
+      background: linear-gradient(180deg, #FFFDF8 0%, #FFF7E4 100%);
+    }
+
+    .section-title {
+      font-family: 'Gaegu', cursive;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--bear-dark);
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .orb-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px 0 18px;
+    }
+
+    .magic-orb {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FFF3C4 22%, #FBD17A 56%, #E59B49 86%, #BD7534 100%);
+      box-shadow:
+        0 0 0 8px rgba(255, 224, 140, 0.35),
+        0 0 32px rgba(243, 167, 56, 0.42),
+        inset -10px -14px 24px rgba(139, 87, 42, 0.28),
+        inset 10px 10px 20px rgba(255, 255, 255, 0.72);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+      animation: orbBreath 4.5s ease-in-out infinite;
+      user-select: none;
+    }
+
+    /* 구슬 위 리락쿠마 귀 */
+    .magic-orb::before,
+    .magic-orb::after {
+      content: '';
+      position: absolute;
+      top: -12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #FFD24C 44%, #8B572A 46%);
+      z-index: -1;
+      box-shadow: 0 3px 8px rgba(139, 87, 42, 0.2);
+    }
+
+    .magic-orb::before { left: 10px; }
+    .magic-orb::after { right: 10px; }
+
+    @keyframes orbBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+
+    .magic-orb.shaking {
+      animation: orbSpinGlow 0.65s ease;
+    }
+
+    @keyframes orbSpinGlow {
+      0% { transform: scale(1); }
+      25% { transform: scale(0.92) rotate(-5deg); }
+      55% { transform: scale(1.09) rotate(5deg); box-shadow: 0 0 0 14px rgba(255, 218, 117, 0.55), 0 0 46px rgba(243, 167, 56, 0.8); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .magic-orb.breathing-in {
+      animation: none;
+      transform: scale(1.14);
+      transition: transform 4s ease-in-out;
+      box-shadow: 0 0 0 18px rgba(255, 224, 140, 0.45), 0 0 45px rgba(243, 167, 56, 0.65);
+    }
+
+    .magic-orb.breathing-hold {
+      animation: none;
+      transform: scale(1.14);
+      transition: transform 0.3s ease;
+    }
+
+    .magic-orb.breathing-out {
+      animation: none;
+      transform: scale(0.92);
+      transition: transform 4s ease-in-out;
+      box-shadow: 0 0 0 4px rgba(255, 224, 140, 0.2), 0 0 16px rgba(243, 167, 56, 0.25);
+    }
+
+    .orb-word-tag {
+      background: rgba(255, 253, 246, 0.88);
+      color: var(--bear-brown);
+      font-family: 'Gaegu', cursive;
+      font-size: 28px;
+      font-weight: 700;
+      padding: 2px 14px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(139, 87, 42, 0.12);
+      margin-bottom: 6px;
+    }
+
+    .orb-sub-label {
+      font-size: 12px;
+      color: #6B411E;
+      font-weight: 700;
+    }
+
+    /* 포춘쿠키 종이 결과 */
+    .fortune-slip {
+      background: #FFFDF8;
+      border: 2px dashed #DFB77B;
+      border-radius: 20px;
+      padding: 16px 16px 14px;
+      margin: 6px 0 14px;
+      position: relative;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .fortune-slip.fade {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .slip-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #9C7552;
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .live-dot::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E9963C;
+      animation: pulseDot 1.8s infinite;
+    }
+
+    .live-dot.paused::before {
+      background: #C8B59B;
+      animation: none;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    .slip-text {
+      font-size: 15.5px;
+      color: var(--bear-dark);
+      line-height: 1.72;
+      word-break: keep-all;
+      text-align: left;
+    }
+
+    .slip-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mini-chip-btn {
+      border: 1.5px solid #E5C79B;
+      background: #FFF8E6;
+      color: var(--bear-dark);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .mini-chip-btn.saved {
+      background: #FFE1E1;
+      border-color: #F2A5A5;
+      color: #9D3B3B;
+    }
+
+    /* 기분 빠른 버튼 */
+    .quick-moods {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .q-btn {
+      border: 1.6px solid #E5CAA0;
+      background: #FFFDF7;
+      color: var(--bear-dark);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .q-btn:active {
+      transform: scale(0.95);
+      background: #FFE9B2;
+    }
+
+    /* 고민 입력창 */
+    .worry-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .worry-input {
+      flex: 1;
+      border: 2px solid #E4C89E;
+      background: #FFFDF9;
+      border-radius: 16px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--bear-dark);
+      outline: none;
+    }
+
+    .worry-input:focus {
+      border-color: var(--honey);
+      box-shadow: 0 0 0 3px rgba(243, 167, 56, 0.2);
+    }
+
+    .worry-input::placeholder {
+      color: #B49474;
+    }
+
+    .worry-submit {
+      border: none;
+      background: var(--bear-brown);
+      color: #FFFDF6;
+      font-family: 'Gaegu', cursive;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 0 16px;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #5C3819;
+      white-space: nowrap;
+    }
+
+    .worry-submit:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #5C3819;
+    }
+
+    .orb-bottom-tools {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tool-pill {
+      border: 1.6px solid #E3C28E;
+      background: #FFF4D6;
+      color: var(--bear-dark);
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .tool-pill.active {
+      background: #FFD24C;
+      font-weight: 700;
+    }
+
+    /* 오늘의 서연이 운세 */
+    .fortune-card {
+      background: linear-gradient(180deg, #FFFDF7 0%, #FDF2DA 100%);
+    }
+
+    .fortune-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .saju-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      background: #F6E4C3;
+      color: #774B24;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .luck-score {
+      font-size: 15px;
+      letter-spacing: 1px;
+      background: #FFFDF8;
+      border: 1.5px solid #EAD1A8;
+      padding: 4px 10px;
+      border-radius: 14px;
+      white-space: nowrap;
+    }
+
+    .fortune-main-box {
+      background: #FFFDF9;
+      border: 1.8px solid #EBD3AE;
+      border-radius: 20px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .fortune-headline {
+      font-family: 'Gaegu', cursive;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--bear-brown);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .fortune-body {
+      font-size: 14.5px;
+      color: var(--text-main);
+      word-break: keep-all;
+    }
+
+    .lucky-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .lucky-item {
+      background: rgba(255, 253, 248, 0.85);
+      border: 1.5px solid #ECD6B3;
+      border-radius: 16px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    .lucky-k {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-bottom: 2px;
+    }
+
+    .lucky-v {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--bear-dark);
+      word-break: keep-all;
+    }
+
+    /* 보관함 */
+    .saved-box {
+      display: none;
+      margin-top: 12px;
+      text-align: left;
+      background: #FFFDF9;
+      border: 1.8px solid #EAD2AB;
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .saved-box.open {
+      display: block;
+    }
+
+    .saved-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .saved-list li {
+      font-size: 13.5px;
+      padding: 8px 10px;
+      background: #FFF7E4;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      word-break: keep-all;
+    }
+
+    .del-saved {
+      border: none;
+      background: transparent;
+      color: #A57C58;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+    }
+
+    /* 하단 쪽지 */
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: #8A6444;
+      padding: 6px 10px;
+    }
+
+    /* 떠다니는 하트/반짝이 이펙트 */
+    .float-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 20px;
+      animation: floatUpFade 1.2s ease-out forwards;
+    }
+
+    @keyframes floatUpFade {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(-50%, -75px) scale(1.25); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 1. 상단 3주 훈련소 퍼센트 게이지 & 카운터 -->
+    <section class="card top-bar-card">
+      <div class="top-header">
+        <span class="site-badge">🐻 서연이 전용 리락쿠마</span>
+        <span class="dday-pill" id="ddayBadge">D-21</span>
+      </div>
+
+      <div class="percent-row">
+        <span class="percent-label" id="progressStatusText">내가 나오는 날까지 채워지는 중</span>
+        <span class="percent-num" id="percentNum">0.00%</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill">
+          <!-- 게이지 끝을 따라가는 미니 리락쿠마 핀 -->
+          <svg class="progress-bear-pin" viewBox="0 0 60 60" aria-hidden="true">
+            <circle cx="15" cy="18" r="10" fill="#8B572A"/>
+            <circle cx="15" cy="18" r="5.5" fill="#FFD24C"/>
+            <circle cx="45" cy="18" r="10" fill="#8B572A"/>
+            <circle cx="45" cy="18" r="5.5" fill="#FFD24C"/>
+            <ellipse cx="30" cy="34" rx="22" ry="18" fill="#8B572A"/>
+            <ellipse cx="30" cy="39" rx="9" ry="6.8" fill="#FFFDF6"/>
+            <circle cx="21" cy="32" r="2.4" fill="#3A2010"/>
+            <circle cx="39" cy="32" r="2.4" fill="#3A2010"/>
+            <circle cx="16" cy="36" r="3" fill="#F7A1A1" opacity="0.7"/>
+            <circle cx="44" cy="36" r="3" fill="#F7A1A1" opacity="0.7"/>
+            <ellipse cx="30" cy="37" rx="2.6" ry="1.8" fill="#3A2010"/>
+            <path d="M30 38.8 L27.6 41.2 M30 38.8 L32.4 41.2" stroke="#3A2010" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="time-val" id="cdDays">00</div>
+          <div class="time-unit">일</div>
+        </div>
+        <div class="time-box">
+          <div class="time-val" id="cdHours">00</div>
+          <div class="time-unit">시간</div>
+        </div>
+        <div class="time-box">
+          <div class="time-val" id="cdMins">00</div>
+          <div class="time-unit">분</div>
+        </div>
+        <div class="time-box">
+          <div class="time-val" id="cdSecs">00</div>
+          <div class="time-unit">초</div>
+        </div>
+      </div>
+
+      <p class="date-range-note" id="dateRangeNote">2027.01.07 입소 → 2027.01.28 수료 (딱 3주만 기다려줘!)</p>
+    </section>
+
+    <!-- 2. 메인 리락쿠마 무드룸 (퍼센트에 따라 점점 기분 좋아짐) -->
+    <section class="card bear-stage">
+      <div class="bear-speech" id="bearSpeech">
+        로딩중...
+      </div>
+
+      <div class="bear-canvas-wrap" id="bearTapArea" title="리락쿠마 눌러봐!">
+        <svg class="bear-svg" id="rilakkumaSvg" viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg">
+          <!-- 쿠션 -->
+          <ellipse cx="130" cy="192" rx="95" ry="19" fill="#F4C77B" opacity="0.75"/>
+          <ellipse cx="130" cy="190" rx="84" ry="13" fill="#FFE8AD"/>
+
+          <!-- 장식 이펙트 (단계별로 바뀜) -->
+          <g id="moodEffects"></g>
+
+          <!-- 리락쿠마 본체 -->
+          <g id="bearBodyGroup" class="bear-bounce">
+            <!-- 몸통 -->
+            <ellipse cx="130" cy="154" rx="52" ry="44" fill="#8B572A"/>
+            <!-- 배 흰 부분 -->
+            <ellipse cx="130" cy="158" rx="30" ry="27" fill="#FFFDF6"/>
+
+            <!-- 다리 -->
+            <ellipse cx="94" cy="184" rx="19" ry="13" fill="#8B572A" transform="rotate(-12 94 184)"/>
+            <ellipse cx="94" cy="185" rx="11" ry="7.5" fill="#FFD24C" transform="rotate(-12 94 185)"/>
+            <ellipse cx="166" cy="184" rx="19" ry="13" fill="#8B572A" transform="rotate(12 166 184)"/>
+            <ellipse cx="166" cy="185" rx="11" ry="7.5" fill="#FFD24C" transform="rotate(12 166 185)"/>
+
+            <!-- 팔 (단계별 포즈 변경) -->
+            <g id="bearArms">
+              <ellipse cx="78" cy="144" rx="16" ry="11" fill="#8B572A" transform="rotate(-25 78 144)"/>
+              <ellipse cx="182" cy="144" rx="16" ry="11" fill="#8B572A" transform="rotate(25 182 144)"/>
+            </g>
+
+            <!-- 귀 -->
+            <circle cx="80" cy="56" r="22" fill="#8B572A"/>
+            <circle cx="80" cy="56" r="12.5" fill="#FFD24C"/>
+            <circle cx="180" cy="56" r="22" fill="#8B572A"/>
+            <circle cx="180" cy="56" r="12.5" fill="#FFD24C"/>
+
+            <!-- 얼굴 -->
+            <ellipse cx="130" cy="92" rx="64" ry="50" fill="#8B572A"/>
+
+            <!-- 입 주변 크림 타원 -->
+            <ellipse cx="130" cy="104" rx="23" ry="17" fill="#FFFDF6"/>
+
+            <!-- 볼터치 -->
+            <ellipse id="cheekL" cx="89" cy="100" rx="10" ry="6.5" fill="#F79B9B" opacity="0.45"/>
+            <ellipse id="cheekR" cx="171" cy="100" rx="10" ry="6.5" fill="#F79B9B" opacity="0.45"/>
+
+            <!-- 눈 & 입 (단계별로 바뀜) -->
+            <g id="bearFaceExpr"></g>
+
+            <!-- 코 -->
+            <ellipse cx="130" cy="99" rx="6" ry="4.2" fill="#3A2010"/>
+
+            <!-- 손에 들고있는 소품 (단계별로 바뀜) -->
+            <g id="bearProp"></g>
+          </g>
+
+          <!-- 옆에서 응원하는 키이로이토리(병아리) -->
+          <g id="kiiroitori" transform="translate(198, 152)">
+            <ellipse cx="16" cy="24" rx="16" ry="14" fill="#FFD43B" stroke="#E0A81C" stroke-width="1.2"/>
+            <path d="M13 10 Q10 3 15 6 M18 10 Q22 3 19 8" stroke="#3A2010" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="10" cy="21" r="2" fill="#3A2010"/>
+            <circle cx="22" cy="21" r="2" fill="#3A2010"/>
+            <ellipse cx="16" cy="25" rx="4.5" ry="2.8" fill="#F28C28"/>
+            <circle cx="6.5" cy="24" r="2.2" fill="#F79B9B" opacity="0.7"/>
+            <circle cx="25.5" cy="24" r="2.2" fill="#F79B9B" opacity="0.7"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="tap-hint">리락쿠마 배 눌러보면 말 걸어줘 👆</div>
+
+      <!-- 퍼센트 구간별 리락쿠마 기분 변화 바 -->
+      <div class="mood-steps" id="moodSteps">
+        <button class="mood-btn" data-stage="0"><span class="emo">🥺</span><span>0%</span></button>
+        <button class="mood-btn" data-stage="1"><span class="emo">🍡</span><span>25%</span></button>
+        <button class="mood-btn" data-stage="2"><span class="emo">☺️</span><span>50%</span></button>
+        <button class="mood-btn" data-stage="3"><span class="emo">😆</span><span>75%</span></button>
+        <button class="mood-btn" data-stage="4"><span class="emo">🎉</span><span>100%</span></button>
+      </div>
+      <button class="preview-reset" id="previewResetBtn">지금 날짜 기분으로 돌아가기</button>
+    </section>
+
+    <!-- 3. 고민 들어주는 리락쿠마 마음안정 구슬 & 포춘쿠키 -->
+    <section class="card orb-card">
+      <h2 class="section-title">고민 들어주는 리락쿠마 구슬 🔮</h2>
+      <p class="section-sub">힘들거나 생각 많을 때 구슬 눌러보거나 밑에 적어봐.<br>내가 하고 싶은 말 하나씩 꺼내줄게.</p>
+
+      <div class="orb-stage">
+        <div class="magic-orb" id="magicOrb" role="button" tabindex="0" aria-label="위로 한마디 뽑기">
+          <div class="orb-word-tag" id="orbWord">괜찮아</div>
+          <div class="orb-sub-label" id="orbSub">톡 눌러서 한마디 뽑기</div>
+        </div>
+      </div>
+
+      <div class="fortune-slip" id="fortuneSlip">
+        <div class="slip-meta">
+          <span class="live-dot" id="liveStatus">실시간 위로 나오는 중</span>
+          <span id="slipTime">방금</span>
+        </div>
+        <p class="slip-text" id="slipText">로딩중...</p>
+        <div class="slip-actions">
+          <button class="mini-chip-btn" id="savePhraseBtn">💛 이 말 저장</button>
+          <button class="mini-chip-btn" id="nextPhraseBtn">🍪 다른 말 뽑기</button>
+        </div>
+      </div>
+
+      <div class="quick-moods">
+        <button class="q-btn" data-mood="miss">보고싶어 🥹</button>
+        <button class="q-btn" data-mood="sad">괜히 우울해</button>
+        <button class="q-btn" data-mood="anxious">불안하고 걱정돼</button>
+        <button class="q-btn" data-mood="tired">너무 피곤해</button>
+        <button class="q-btn" data-mood="sleep">잠이 안 와</button>
+        <button class="q-btn" data-mood="study">공부/할일 힘들어</button>
+      </div>
+
+      <form class="worry-form" id="worryForm">
+        <input
+          type="text"
+          class="worry-input"
+          id="worryInput"
+          maxlength="80"
+          placeholder="고민 아무거나 적어봐... 구슬이 먹고 답해줌"
+          autocomplete="off"
+        />
+        <button type="submit" class="worry-submit">털어놓기</button>
+      </form>
+
+      <div class="orb-bottom-tools">
+        <button class="tool-pill active" id="autoToggleBtn">실시간 자동변경 ON</button>
+        <button class="tool-pill" id="breathBtn">🫧 같이 숨고르기</button>
+        <button class="tool-pill" id="toggleSavedBtn">💌 저장한 말 (<span id="savedCount">0</span>)</button>
+      </div>
+
+      <div class="saved-box" id="savedBox">
+        <strong style="font-size:13.5px; color:#6D421F;">서연이가 아껴둔 말들</strong>
+        <ul class="saved-list" id="savedList"></ul>
+      </div>
+    </section>
+
+    <!-- 4. 오늘의 서연이 운세 (2005.02.07 09:30 양력 기준 자동 계산) -->
+    <section class="card fortune-card">
+      <div class="fortune-top">
+        <div>
+          <h2 class="section-title" style="margin-bottom:2px;">오늘의 서연이 운세 🍀</h2>
+          <span class="saju-tag" id="fortuneDateTag">2005.02.07 09:30 · 오늘 운세</span>
+        </div>
+        <div class="luck-score" id="luckScore">🍯🍯🍯🍯</div>
+      </div>
+
+      <div class="fortune-main-box">
+        <div class="fortune-headline" id="fortuneHeadline">오늘 하루 기분 좋게 풀릴 거야</div>
+        <p class="fortune-body" id="fortuneBody"></p>
+      </div>
+
+      <div class="lucky-grid">
+        <div class="lucky-item">
+          <div class="lucky-k">오늘 행운 색</div>
+          <div class="lucky-v" id="luckyColor">크림옐로우</div>
+        </div>
+        <div class="lucky-item">
+          <div class="lucky-k">추천 간식</div>
+          <div class="lucky-v" id="luckySnack">따뜻한 라떼</div>
+        </div>
+        <div class="lucky-item">
+          <div class="lucky-k">오늘 포인트</div>
+          <div class="lucky-v" id="luckyTip">일찍 눕기</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note hand" style="font-size:17px;">
+      2027.01.07 ~ 01.28 · 3주 금방이야 울지말고 밥 잘 챙겨먹어 🐻💛
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================
+       1. 서연이 애칭 & 기본 날짜 설정 (KST 기준)
+       ========================================= */
+    const NICKNAMES = [
+      '미니토끼야옹아',
+      '검정미니토끼야옹이',
+      '케로로서욘',
+      '토토로서욘',
+      '토토로미니서욘',
+      '토토로야옹미니서욘',
+      '하얀냐옹이서욘'
+    ];
+
+    function pickNick() {
+      return NICKNAMES[Math.floor(Math.random() * NICKNAMES.length)];
+    }
+
+    // 입소: 2027-01-07 00:00 KST / 수료: 2027-01-28 00:00 KST
+    const START_MS = Date.parse('2027-01-07T00:00:00+09:00');
+    const END_MS = Date.parse('2027-01-28T00:00:00+09:00');
+
+    function getKstNowParts() {
+      const now = new Date();
+      const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+      return {
+        year: kst.getUTCFullYear(),
+        month: kst.getUTCMonth() + 1,
+        day: kst.getUTCDate(),
+        hour: kst.getUTCHours(),
+        min: kst.getUTCMinutes(),
+        dow: kst.getUTCDay()
+      };
+    }
+
+    function pad2(n) {
+      return String(Math.max(0, Math.floor(n))).padStart(2, '0');
+    }
+
+    /* =========================================
+       2. 카운터 & 리락쿠마 기분 변화 (5단계)
+       ========================================= */
+    let manualStage = null;
+    let currentAutoStage = 0;
+
+    const STAGE_SPEECHES = {
+      0: [
+        (n) => `${n}, 나 들어가서 리락쿠마도 살짝 시무룩해졌대. 근데 진짜 눈 깜빡하면 3주 지나가니까 너무 슬퍼하지마`,
+        (n) => `${n}! 초반이 제일 보고싶고 어색할 때야. 혼자 울지 말고 이거 누르면서 조금만 버텨줘`,
+        (n) => `우리 ${n} 밥은 꼭 챙겨먹고 있어? 나 없어도 끼니 거르면 안돼 알겠지`
+      ],
+      1: [
+        (n) => `${n} 벌써 조금씩 채워지고 있어! 리락쿠마도 당고 먹으면서 기운 내는 중이래`,
+        (n) => `우리 ${n} 오늘도 잘 버텼다 진짜. 리락쿠마처럼 이불 속에서 푹 쉬어`,
+        (n) => `${n}, 시간 은근 빨리 가지? 나도 안에서 네 생각하면서 시간 까고 있어`
+      ],
+      2: [
+        (n) => `${n} 절반 넘었어!! 이제 진짜 내리막길이다 리락쿠마도 슬슬 웃기 시작함`,
+        (n) => `야 ${n}, 반 이상 왔으면 거의 다 온 거야! 조금만 더 힘내자`,
+        (n) => `우리 ${n} 지금까지 너무 잘 기다려줬어. 남은 날은 훨씬 빨리 갈 거야`
+      ],
+      3: [
+        (n) => `${n} 이제 진짜 코앞이다!! 리락쿠마도 신나서 들썩거리는 거 보이지`,
+        (n) => `${n}, 나가자마자 제일 먼저 맛있는 거 먹으러 가자. 뭐 먹고 싶은지 미리 골라놔`,
+        (n) => `우리 ${n} 며칠만 더 자면 나 볼 수 있어! 나도 지금 설레서 잠 안 올 듯`
+      ],
+      4: [
+        (n) => `${n} 나 드디어 나왔다!!!! 3주 동안 기다려줘서 진짜 고마워 너무 보고싶었어 💛`,
+        (n) => `100% 다 찼다!! ${n} 얼른 보러 갈게 리락쿠마도 파티하는 중 🎉`,
+        (n) => `우리 ${n} 고생 진짜 많았어! 이제 안 떨어지고 옆에 딱 붙어있을게`
+      ]
+    };
+
+    const TAP_LINES = [
+      (n) => `${n}, 리락쿠마 배 꾹 눌렀네 ㅋㅋ 나도 지금 네 생각 중`,
+      (n) => `우리 ${n} 오늘 하루도 고생 많았어 진짜로`,
+      (n) => `${n}, 너무 걱정하지마 다 잘 풀릴 거야 내가 장담함`,
+      (n) => `야 ${n}, 지금 폰 보면서 미소 지었지? 딱 걸렸어`,
+      (n) => `${n} 손 시렵지 않게 따뜻하게 입고 다녀 감기 걸리면 안돼`,
+      (n) => `우리 ${n} 세상에서 제일 귀엽고 소중해 진짜야`,
+      (n) => `${n}, 힘들면 그냥 아무것도 안 하고 뒹굴거려도 돼 리락쿠마처럼`
+    ];
+
+    function renderBearStage(stage) {
+      const expr = document.getElementById('bearFaceExpr');
+      const arms = document.getElementById('bearArms');
+      const prop = document.getElementById('bearProp');
+      const effects = document.getElementById('moodEffects');
+      const bodyGroup = document.getElementById('bearBodyGroup');
+      const cheekL = document.getElementById('cheekL');
+      const cheekR = document.getElementById('cheekR');
+
+      bodyGroup.classList.remove('bear-bounce', 'bear-happy-jump');
+      bodyGroup.classList.add(stage >= 3 ? 'bear-happy-jump' : 'bear-bounce');
+
+      if (stage === 0) {
+        // 0%: 살짝 뾰루퉁 + 훌쩍 기다리는 리락쿠마
+        cheekL.setAttribute('opacity', '0.35');
+        cheekR.setAttribute('opacity', '0.35');
+        expr.innerHTML = `
+          <circle cx="101" cy="89" r="5" fill="#3A2010"/>
+          <circle cx="159" cy="89" r="5" fill="#3A2010"/>
+          <circle cx="99.5" cy="87.5" r="1.7" fill="#FFFFFF"/>
+          <circle cx="157.5" cy="87.5" r="1.7" fill="#FFFFFF"/>
+          <path d="M94 81 L107 84 M166 81 L153 84" stroke="#523118" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M123 111 Q130 106 137 111" stroke="#3A2010" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="96" cy="98" rx="2.5" ry="4" fill="#9BD3F5" opacity="0.85"/>
+        `;
+        arms.innerHTML = `
+          <ellipse cx="86" cy="148" rx="16" ry="11" fill="#8B572A" transform="rotate(25 86 148)"/>
+          <ellipse cx="174" cy="148" rx="16" ry="11" fill="#8B572A" transform="rotate(-25 174 148)"/>
+        `;
+        prop.innerHTML = `
+          <rect x="111" y="138" width="38" height="26" rx="5" fill="#FFFDF8" stroke="#D9B684" stroke-width="2"/>
+          <path d="M112 140 L130 153 L148 140" fill="none" stroke="#D9B684" stroke-width="2"/>
+          <path d="M130 155 C127 151 124 153 127 157 L130 160 L133 157 C136 153 133 151 130 155 Z" fill="#F27E7E"/>
+        `;
+        effects.innerHTML = `
+          <circle cx="48" cy="70" r="10" fill="#FFFFFF" opacity="0.7"/>
+          <circle cx="58" cy="66" r="12" fill="#FFFFFF" opacity="0.7"/>
+          <circle cx="67" cy="72" r="8" fill="#FFFFFF" opacity="0.7"/>
+        `;
+      } else if (stage === 1) {
+        // 25%: 당고 먹으며 진정하고 기분 풀리는 리락쿠마
+        cheekL.setAttribute('opacity', '0.55');
+        cheekR.setAttribute('opacity', '0.55');
+        expr.innerHTML = `
+          <circle cx="101" cy="89" r="5.2" fill="#3A2010"/>
+          <circle cx="159" cy="89" r="5.2" fill="#3A2010"/>
+          <circle cx="100" cy="87.5" r="1.5" fill="#FFFFFF"/>
+          <circle cx="158" cy="87.5" r="1.5" fill="#FFFFFF"/>
+          <path d="M130 103 L124 109 M130 103 L136 109" stroke="#3A2010" stroke-width="2.5" stroke-linecap="round"/>
+        `;
+        arms.innerHTML = `
+          <ellipse cx="82" cy="144" rx="16" ry="11" fill="#8B572A" transform="rotate(-18 82 144)"/>
+          <ellipse cx="177" cy="142" rx="16" ry="11" fill="#8B572A" transform="rotate(28 177 142)"/>
+        `;
+        prop.innerHTML = `
+          <line x1="175" y1="150" x2="193" y2="108" stroke="#A67449" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="189" cy="116" r="7.5" fill="#F8BBD0" stroke="#E29BB3" stroke-width="1.2"/>
+          <circle cx="184" cy="127" r="7.5" fill="#FFFDF6" stroke="#DFC7A5" stroke-width="1.2"/>
+          <circle cx="179" cy="138" r="7.5" fill="#C5E1A5" stroke="#9EC07C" stroke-width="1.2"/>
+        `;
+        effects.innerHTML = `
+          <text x="42" y="64" font-size="18">🍡</text>
+          <text x="208" y="68" font-size="15">✨</text>
+        `;
+      } else if (stage === 2) {
+        // 50%: 절반 넘어서 배시시 웃는 리락쿠마
+        cheekL.setAttribute('opacity', '0.72');
+        cheekR.setAttribute('opacity', '0.72');
+        expr.innerHTML = `
+          <path d="M94 90 Q101 82 108 90" stroke="#3A2010" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M152 90 Q159 82 166 90" stroke="#3A2010" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M123 106 Q130 114 137 106" stroke="#3A2010" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        `;
+        arms.innerHTML = `
+          <ellipse cx="77" cy="136" rx="16" ry="11" fill="#8B572A" transform="rotate(-35 77 136)"/>
+          <ellipse cx="183" cy="136" rx="16" ry="11" fill="#8B572A" transform="rotate(35 183 136)"/>
+        `;
+        prop.innerHTML = `
+          <ellipse cx="130" cy="156" rx="22" ry="8" fill="#E8A948"/>
+          <ellipse cx="130" cy="149" rx="21" ry="8" fill="#F2BE5C"/>
+          <rect x="124" y="141" width="12" height="7" rx="2" fill="#FFF3A1"/>
+        `;
+        effects.innerHTML = `
+          <text x="42" y="62" font-size="18">✨</text>
+          <text x="205" y="62" font-size="18">💛</text>
+        `;
+      } else if (stage === 3) {
+        // 75%: 거의 다 와서 엄청 신난 리락쿠마
+        cheekL.setAttribute('opacity', '0.88');
+        cheekR.setAttribute('opacity', '0.88');
+        expr.innerHTML = `
+          <path d="M93 90 Q101 79 109 90" stroke="#3A2010" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M151 90 Q159 79 167 90" stroke="#3A2010" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M121 104 Q130 118 139 104 Z" fill="#F28585" stroke="#3A2010" stroke-width="2.2"/>
+        `;
+        arms.innerHTML = `
+          <ellipse cx="74" cy="122" rx="17" ry="11" fill="#8B572A" transform="rotate(35 74 122)"/>
+          <ellipse cx="186" cy="122" rx="17" ry="11" fill="#8B572A" transform="rotate(-35 186 122)"/>
+        `;
+        prop.innerHTML = '';
+        effects.innerHTML = `
+          <text x="34" y="60" font-size="20">💛</text>
+          <text x="204" y="54" font-size="20">✨</text>
+          <text x="22" y="114" font-size="17">🌸</text>
+          <text x="218" y="106" font-size="17">💛</text>
+        `;
+      } else {
+        // 100%: 수료 완료! 왕하트 + 꼬깔모자 + 파티 리락쿠마
+        cheekL.setAttribute('opacity', '0.95');
+        cheekR.setAttribute('opacity', '0.95');
+        expr.innerHTML = `
+          <path d="M93 90 Q101 78 109 90" stroke="#3A2010" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+          <path d="M151 90 Q159 78 167 90" stroke="#3A2010" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+          <path d="M119 104 Q130 120 141 104 Z" fill="#F27979" stroke="#3A2010" stroke-width="2.2"/>
+        `;
+        arms.innerHTML = `
+          <ellipse cx="74" cy="124" rx="17" ry="11" fill="#8B572A" transform="rotate(42 74 124)"/>
+          <ellipse cx="186" cy="124" rx="17" ry="11" fill="#8B572A" transform="rotate(-42 186 124)"/>
+        `;
+        prop.innerHTML = `
+          <polygon points="130,10 112,44 148,44" fill="#FF8DA1" stroke="#E0647B" stroke-width="2"/>
+          <circle cx="130" cy="10" r="6" fill="#FFD24C"/>
+          <path d="M130 166 C115 152 108 140 118 133 C124 129 129 135 130 138 C131 135 136 129 142 133 C152 140 145 152 130 166 Z" fill="#FF6B81"/>
+        `;
+        effects.innerHTML = `
+          <text x="28" y="54" font-size="22">🎉</text>
+          <text x="208" y="54" font-size="22">🎊</text>
+          <text x="22" y="106" font-size="18">💛</text>
+          <text x="218" y="104" font-size="18">✨</text>
+          <text x="122" y="216" font-size="15">🏠</text>
+        `;
+      }
+
+      document.querySelectorAll('.mood-btn').forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.stage) === stage);
+      });
+    }
+
+    function setBearSpeechForStage(stage) {
+      const list = STAGE_SPEECHES[stage] || STAGE_SPEECHES[0];
+      const fn = list[Math.floor(Math.random() * list.length)];
+      document.getElementById('bearSpeech').textContent = fn(pickNick());
+    }
+
+    function updateCountdown() {
+      const nowMs = Date.now();
+      const totalDuration = END_MS - START_MS;
+
+      let percent = 0;
+      let targetMs = END_MS;
+      let statusText = '내가 나오는 날까지 채워지는 중';
+      let badgeText = '';
+      let noteText = '2027.01.07 입소 → 2027.01.28 수료 (딱 3주만 기다려줘!)';
+
+      if (nowMs < START_MS) {
+        // 입소 전
+        percent = 0;
+        targetMs = START_MS;
+        const dLeft = Math.ceil((START_MS - nowMs) / 86400000);
+        badgeText = `입소 D-${dLeft}`;
+        statusText = '아직 가기 전! 1월 7일부터 게이지 올라가';
+        noteText = '2027.01.07 입소 → 2027.01.28 수료 (가기 전까지 더 많이 붙어있자)';
+      } else if (nowMs < END_MS) {
+        // 훈련소 기간 (실시간 퍼센트 증가)
+        percent = ((nowMs - START_MS) / totalDuration) * 100;
+        targetMs = END_MS;
+        const kst = getKstNowParts();
+        const todayUtc = Date.UTC(kst.year, kst.month - 1, kst.day);
+        const endUtc = Date.UTC(2027, 0, 28);
+        const dDay = Math.max(0, Math.round((endUtc - todayUtc) / 86400000));
+        badgeText = dDay === 0 ? 'D-DAY!' : `수료 D-${dDay}`;
+        statusText = '내가 나오는 날까지 리락쿠마 기분 오르는 중';
+      } else {
+        // 수료 완료
+        percent = 100;
+        targetMs = nowMs;
+        badgeText = '수료 완료 💛';
+        statusText = '3주 끝! 이제 나 나왔어!!';
+        noteText = '2027.01.28 수료 완료 · 기다려줘서 진짜 고마워';
+      }
+
+      const diff = Math.max(0, targetMs - nowMs);
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById('ddayBadge').textContent = badgeText;
+      document.getElementById('progressStatusText').textContent = statusText;
+      document.getElementById('dateRangeNote').textContent = noteText;
+      document.getElementById('percentNum').textContent = percent === 100 ? '100%' : `${percent.toFixed(2)}%`;
+      document.getElementById('progressFill').style.width = `${Math.max(4, percent)}%`;
+
+      document.getElementById('cdDays').textContent = pad2(days);
+      document.getElementById('cdHours').textContent = pad2(hours);
+      document.getElementById('cdMins').textContent = pad2(mins);
+      document.getElementById('cdSecs').textContent = pad2(secs);
+
+      // 퍼센트별 자동 기분 단계
+      let nextStage = 0;
+      if (percent >= 100) nextStage = 4;
+      else if (percent >= 70) nextStage = 3;
+      else if (percent >= 45) nextStage = 2;
+      else if (percent >= 20) nextStage = 1;
+      else nextStage = 0;
+
+      if (manualStage === null && nextStage !== currentAutoStage) {
+        currentAutoStage = nextStage;
+        renderBearStage(currentAutoStage);
+        setBearSpeechForStage(currentAutoStage);
+      } else {
+        currentAutoStage = nextStage;
+      }
+    }
+
+    // 리락쿠마 단계 미리보기 버튼
+    document.querySelectorAll('.mood-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const st = Number(btn.dataset.stage);
+        manualStage = st;
+        renderBearStage(st);
+        setBearSpeechForStage(st);
+        document.getElementById('previewResetBtn').classList.add('show');
+      });
+    });
+
+    document.getElementById('previewResetBtn').addEventListener('click', () => {
+      manualStage = null;
+      renderBearStage(currentAutoStage);
+      setBearSpeechForStage(currentAutoStage);
+      document.getElementById('previewResetBtn').classList.remove('show');
+    });
+
+    // 리락쿠마 터치 시 말 걸기 + 하트 파티클
+    function spawnParticles(x, y, emojis) {
+      emojis.forEach((em, idx) => {
+        const el = document.createElement('span');
+        el.className = 'float-particle';
+        el.textContent = em;
+        el.style.left = `${x + (idx - 1) * 26}px`;
+        el.style.top = `${y - 10}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1250);
+      });
+    }
+
+    document.getElementById('bearTapArea').addEventListener('click', (e) => {
+      const fn = TAP_LINES[Math.floor(Math.random() * TAP_LINES.length)];
+      document.getElementById('bearSpeech').textContent = fn(pickNick());
+      spawnParticles(e.clientX, e.clientY, ['💛', '🐻', '✨']);
+    });
+
+    /* =========================================
+       3. 고민 들어주는 마음안정 구슬 & 포춘쿠키
+       ========================================= */
+    const GENERAL_COMFORT = [
+      { word: '괜찮아', text: (n) => `${n}, 오늘 좀 마음대로 안 풀렸어도 괜찮아. 네가 못해서 그런 거 아니니까 너무 자책하지마` },
+      { word: '천천히', text: (n) => `우리 ${n} 뭐든 급하게 할 필요 없어. 남들 속도 맞추려고 애쓰지 말고 네 페이스대로 천천히 가도 돼` },
+      { word: '내편', text: (n) => `${n}, 누가 뭐라 하든 나는 무조건 네 편인 거 알지? 3주 동안 잠깐 떨어져 있어도 마음은 맨날 네 옆이야` },
+      { word: '숨고르기', text: (n) => `잠깐 폰 내려놓고 어깨 힘 쭉 빼봐 ${n}. 지금 너무 꽉 쥐고 있는 생각 잠깐만 내려놓자` },
+      { word: '충분해', text: (n) => `${n} 지금도 진짜 충분히 잘하고 있어. 가끔 스스로한테 너무 엄격해질 때마다 내가 옆에서 잔소리 해줄게` },
+      { word: '금방이야', text: (n) => `우리 ${n} 보고싶을 때마다 이거 열어봐. 1월 28일 진짜 금방 온다, 그때 제일 먼저 꼭 안아줄게` },
+      { word: '포근함', text: (n) => `${n}, 오늘은 따뜻한 물 마시고 이불 끝까지 덮고 푹 쉬어. 몸이 편해야 마음도 덜 흔들려` },
+      { word: '다정함', text: (n) => `남들한테는 그렇게 잘해주면서 정작 ${n} 본인한테는 왜 그렇게 엄격해. 오늘은 네 자신 좀 예뻐해줘` },
+      { word: '잠깐쉼표', text: (n) => `야 ${n}, 오늘 하루쯤은 아무것도 안 하고 멍 때려도 큰일 안 나. 리락쿠마처럼 그냥 뒹굴거려` },
+      { word: '잘될거야', text: (n) => `${n} 걱정하는 일들 막상 지나고 보면 별거 아닌 경우 많잖아. 이번에도 결국엔 네 쪽으로 좋게 풀릴 거야` },
+      { word: '소중해', text: (n) => `우리 ${n} 혼자 끙끙 앓지 마. 나 나오면 다 들어주고 편들어줄 테니까 메모장에 다 적어놔` },
+      { word: '고마워', text: (n) => `${n}, 그냥 내 옆에 있어주는 것만으로도 나한테 진짜 큰 힘 되는 거 알아? 나도 너한테 그런 사람 될게` },
+      { word: '맛난거', text: (n) => `기분 처질 땐 고민 백 번 하는 것보다 맛있는 거 하나 먹는 게 직빵이야. ${n} 오늘 먹고 싶은 거 꼭 먹어` },
+      { word: '가벼움', text: (n) => `머릿속에 너무 많은 생각 켜두지 마 ${n}. 지금 당장 해결 안 되는 건 내일의 나한테 맡기고 오늘은 쉬자` },
+      { word: '별거아냐', text: (n) => `${n}, 지금 마음이 무거워도 이 기분 영원히 안 가. 구름 지나가듯이 금방 맑아질 거니까 걱정마` },
+      { word: '든든해', text: (n) => `우리 ${n} 생각보다 훨씬 단단하고 야무진 사람인 거 내가 제일 잘 알아. 오늘도 분명 잘 넘길 거야` }
+    ];
+
+    const MOOD_COMFORT = {
+      miss: [
+        { word: '보고싶어', text: (n) => `나도 지금 ${n} 미치게 보고싶어 진짜로... 1월 28일에 나오자마자 제일 먼저 달려갈게 조금만 기다려줘` },
+        { word: '금방갈게', text: (n) => `${n}, 나 없다고 너무 허전해하지 마. 밤에 잘 때 내 생각하면서 자면 꿈에서라도 만날걸` },
+        { word: '내생각', text: (n) => `우리 ${n} 보고싶어서 이거 눌렀구나. 지금쯤 나도 훈련소에서 네 생각 엄청 하고 있을 거야` }
+      ],
+      sad: [
+        { word: '안아줄게', text: (n) => `${n}, 이유 없이 우울하고 축 처지는 날도 있지. 억지로 밝은 척 안 해도 돼, 그냥 마음 가는 대로 쉬어` },
+        { word: '울어도돼', text: (n) => `우리 ${n} 눈물 나면 참지 말고 찔끔 울어도 돼. 울고 나서 따뜻한 거 마시면 속 좀 풀릴 거야` },
+        { word: '곁에있어', text: (n) => `${n}, 혼자 있는 기분 들지 마. 몸만 잠깐 떨어져 있는 거지 내 마음은 계속 네 옆에 붙어있어` }
+      ],
+      anxious: [
+        { word: '안심해', text: (n) => `${n}, 아직 일어나지도 않은 일까지 미리 걱정해서 마음 다치지 마. 지금 눈앞에 있는 것만 천천히 보자` },
+        { word: '차분하게', text: (n) => `가슴 두근거리고 불안할 땐 아래 '같이 숨고르기' 눌러봐 ${n}. 리락쿠마랑 숨 몇 번만 크게 쉬면 훨씬 나아져` },
+        { word: '다괜찮아', text: (n) => `우리 ${n} 불안할 땐 혼자 머리 굴리지 말고 좋아하는 노래 틀어놔. 생각보다 아무 일도 안 생겨 진짜야` }
+      ],
+      tired: [
+        { word: '푹쉬어', text: (n) => `${n} 오늘 진짜 고생 많았다. 더 하려고 버티지 말고 오늘은 여기서 딱 멈추고 누워` },
+        { word: '토닥토닥', text: (n) => `몸도 마음도 방전됐네 우리 ${n}. 맛있는 거 먹고 따뜻한 물로 샤워하고 그냥 일찍 자버려` },
+        { word: '충전타임', text: (n) => `${n}, 배터리 5% 남았는데 계속 쓰면 꺼지잖아. 오늘은 리락쿠마 모드 켜고 아무것도 하지마` }
+      ],
+      sleep: [
+        { word: '잘자', text: (n) => `${n} 또 밤에 생각 많아져서 잠 안 오지? 밤에는 원래 별거 아닌 것도 크게 보여. 눈 감고 숨만 천천히 쉬어봐` },
+        { word: '포근하게', text: (n) => `우리 ${n} 폰 밝기 줄이고 이불 폭 덮어. 내일 아침엔 내가 옆에 있는 것처럼 기분 좋게 깨길 바랄게` },
+        { word: '좋은꿈', text: (n) => `잠 안 온다고 억지로 자려고 하면 더 깨더라 ${n}. 그냥 눈만 감고 리락쿠마랑 팬케이크 먹는 상상해봐` }
+      ],
+      study: [
+        { word: '잘하고있어', text: (n) => `${n}, 공부랑 할 일 때문에 머리 아프지? 근데 네가 꾸준히 쌓아온 거 절대 어디 안 가. 오늘 한 만큼만 해도 대단해` },
+        { word: '할수있어', text: (n) => `우리 ${n} 원래 마음먹으면 끝까지 해내는 사람이잖아. 오늘은 딱 30분만 더 보고 맛있는 거 먹으면서 쉬어` },
+        { word: '응원해', text: (n) => `${n}, 결과 걱정하느라 지금 너무 지치지 마. 난 네가 어떤 선택을 하든 무조건 응원할 준비 돼있어` }
+      ],
+      angry: [
+        { word: '화풀어', text: (n) => `누가 우리 ${n} 기분 상하게 했어?? 내가 나가서 혼내줄게. 그런 사람 때문에 네 소중한 하루 망치지 마` },
+        { word: '신경꺼', text: (n) => `${n}, 짜증나는 사람 말 마음에 담아두면 너만 손해야. 쓰레기통에 버렸다 생각하고 맛있는 거 먹으러 가` }
+      ],
+      sick: [
+        { word: '아프지마', text: (n) => `야 ${n}, 어디 아파?? 약 꼭 챙겨먹고 따뜻한 물 많이 마셔. 나 없을 때 아프면 진짜 속상해 푹 쉬어` },
+        { word: '건강최고', text: (n) => `우리 ${n} 컨디션 안 좋으면 아무것도 하지 말고 병원 가거나 무조건 누워있어. 네 몸이 제일 중요해` }
+      ]
+    };
+
+    let currentPhrase = '';
+    let autoEnabled = true;
+    let autoTimer = null;
+    let breathingActive = false;
+    let breathingTimer = null;
+
+    function detectMoodFromText(text) {
+      if (/(보고\s?싶|외로|허전|그리워|빨리\s?나와|훈련소)/.test(text)) return 'miss';
+      if (/(우울|슬퍼|슬프|눈물|울고|울었|눈물|속상|서러)/.test(text)) return 'sad';
+      if (/(불안|걱정|무서|초조|떨려|망할|실수|어쩌지)/.test(text)) return 'anxious';
+      if (/(피곤|지쳐|힘들|힘드|녹초|죽겠|방전|귀찮)/.test(text)) return 'tired';
+      if (/(잠|새벽|불면|못\s?자|자고\s?싶|악몽)/.test(text)) return 'sleep';
+      if (/(공부|토익|편입|시험|과제|면접|영어|점수|취업|성적)/.test(text)) return 'study';
+      if (/(짜증|화나|열받|미워|싸웠|싫어|빡쳐|스트레스)/.test(text)) return 'angry';
+      if (/(아파|아프|감기|머리|배아|열나|몸살|병원)/.test(text)) return 'sick';
+      return null;
+    }
+
+    function showPhrase(item, customPrefix = '') {
+      const orb = document.getElementById('magicOrb');
+      const slip = document.getElementById('fortuneSlip');
+      const wordEl = document.getElementById('orbWord');
+      const textEl = document.getElementById('slipText');
+      const timeEl = document.getElementById('slipTime');
+      const saveBtn = document.getElementById('savePhraseBtn');
+
+      if (!breathingActive) {
+        orb.classList.remove('shaking');
+        void orb.offsetWidth;
+        orb.classList.add('shaking');
+      }
+
+      slip.classList.add('fade');
+      setTimeout(() => {
+        const msg = customPrefix + item.text(pickNick());
+        currentPhrase = `[${item.word}] ${msg}`;
+        if (!breathingActive) {
+          wordEl.textContent = item.word;
+          document.getElementById('orbSub').textContent = '톡 누르면 또 바뀌어';
+        }
+        textEl.textContent = msg;
+
+        const now = getKstNowParts();
+        timeEl.textContent = `${pad2(now.hour)}:${pad2(now.min)} 뽑음`;
+        saveBtn.classList.remove('saved');
+        saveBtn.textContent = '💛 이 말 저장';
+        slip.classList.remove('fade');
+      }, 220);
+    }
+
+    function drawRandomPhrase(moodKey = null, userWorry = '') {
+      let pool = GENERAL_COMFORT;
+      if (moodKey && MOOD_COMFORT[moodKey]) {
+        pool = MOOD_COMFORT[moodKey];
+      }
+      const item = pool[Math.floor(Math.random() * pool.length)];
+      const prefix = userWorry ? `"${userWorry}" 생각했구나. ` : '';
+      showPhrase(item, prefix);
+    }
+
+    function startAutoFlow() {
+      stopAutoFlow();
+      if (!autoEnabled) return;
+      autoTimer = setInterval(() => {
+        if (!breathingActive) {
+          drawRandomPhrase();
+        }
+      }, 11000);
+    }
+
+    function stopAutoFlow() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    // 구슬 클릭
+    document.getElementById('magicOrb').addEventListener('click', (e) => {
+      if (breathingActive) return;
+      drawRandomPhrase();
+      spawnParticles(e.clientX, e.clientY, ['✨', '🍪', '💛']);
+      startAutoFlow();
+    });
+
+    document.getElementById('nextPhraseBtn').addEventListener('click', () => {
+      drawRandomPhrase();
+      startAutoFlow();
+    });
+
+    // 기분 칩 클릭
+    document.querySelectorAll('.q-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        drawRandomPhrase(btn.dataset.mood);
+        spawnParticles(e.clientX, e.clientY, ['💛', '✨']);
+        startAutoFlow();
+      });
+    });
+
+    // 고민 직접 입력
+    document.getElementById('worryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('worryInput');
+      const val = input.value.trim();
+      if (!val) {
+        drawRandomPhrase();
+        return;
+      }
+      const mood = detectMoodFromText(val);
+      const shortVal = val.length > 24 ? val.slice(0, 24) + '...' : val;
+      drawRandomPhrase(mood, shortVal);
+      input.value = '';
+      startAutoFlow();
+    });
+
+    // 실시간 자동 업데이트 토글
+    document.getElementById('autoToggleBtn').addEventListener('click', (e) => {
+      autoEnabled = !autoEnabled;
+      const btn = e.currentTarget;
+      const status = document.getElementById('liveStatus');
+      btn.classList.toggle('active', autoEnabled);
+      btn.textContent = autoEnabled ? '실시간 자동변경 ON' : '실시간 자동변경 OFF';
+      status.classList.toggle('paused', !autoEnabled);
+      status.textContent = autoEnabled ? '실시간 위로 나오는 중' : '잠깐 멈춰둠 (눌러서 뽑기)';
+      if (autoEnabled) startAutoFlow();
+      else stopAutoFlow();
+    });
+
+    // 4-4-4 리락쿠마 숨고르기 모드
+    document.getElementById('breathBtn').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      const orb = document.getElementById('magicOrb');
+      const wordEl = document.getElementById('orbWord');
+      const subEl = document.getElementById('orbSub');
+
+      breathingActive = !breathingActive;
+      btn.classList.toggle('active', breathingActive);
+
+      if (!breathingActive) {
+        clearTimeout(breathingTimer);
+        orb.classList.remove('breathing-in', 'breathing-hold', 'breathing-out');
+        btn.textContent = '🫧 같이 숨고르기';
+        wordEl.textContent = '잘했어';
+        subEl.textContent = '톡 눌러서 한마디 뽑기';
+        return;
+      }
+
+      btn.textContent = '🫧 숨고르기 멈추기';
+      let step = 0;
+      const runCycle = () => {
+        if (!breathingActive) return;
+        orb.classList.remove('breathing-in', 'breathing-hold', 'breathing-out');
+        if (step === 0) {
+          orb.classList.add('breathing-in');
+          wordEl.textContent = '들이쉬고';
+          subEl.textContent = '코로 천천히 4초...';
+          step = 1;
+          breathingTimer = setTimeout(runCycle, 4000);
+        } else if (step === 1) {
+          orb.classList.add('breathing-hold');
+          wordEl.textContent = '잠깐 멈춤';
+          subEl.textContent = '어깨 힘 쭉 빼고...';
+          step = 2;
+          breathingTimer = setTimeout(runCycle, 2500);
+        } else {
+          orb.classList.add('breathing-out');
+          wordEl.textContent = '후~ 내쉬자';
+          subEl.textContent = `잘했어 ${pickNick()}`;
+          step = 0;
+          breathingTimer = setTimeout(runCycle, 4200);
+        }
+      };
+      runCycle();
+    });
+
+    // 마음에 드는 말 로컬 저장
+    const STORAGE_KEY = 'seoyeon_saved_phrases_v1';
+    function loadSaved() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function renderSaved() {
+      const list = loadSaved();
+      document.getElementById('savedCount').textContent = list.length;
+      const ul = document.getElementById('savedList');
+      if (list.length === 0) {
+        ul.innerHTML = '<li style="justify-content:center; color:#9C7857;">아직 저장한 말이 없어. 마음에 드는 말 나오면 💛 눌러봐!</li>';
+        return;
+      }
+      ul.innerHTML = list.map((txt, idx) => `
+        <li>
+          <span>${txt}</span>
+          <button class="del-saved" data-idx="${idx}" title="지우기">✕</button>
+        </li>
+      `).join('');
+      ul.querySelectorAll('.del-saved').forEach((b) => {
+        b.addEventListener('click', () => {
+          const arr = loadSaved();
+          arr.splice(Number(b.dataset.idx), 1);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+          renderSaved();
+        });
+      });
+    }
+
+    document.getElementById('savePhraseBtn').addEventListener('click', (e) => {
+      if (!currentPhrase) return;
+      const arr = loadSaved();
+      if (!arr.includes(currentPhrase)) {
+        arr.unshift(currentPhrase);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 30)));
+        renderSaved();
+      }
+      e.currentTarget.classList.add('saved');
+      e.currentTarget.textContent = '❤️ 저장됨!';
+    });
+
+    document.getElementById('toggleSavedBtn').addEventListener('click', () => {
+      document.getElementById('savedBox').classList.toggle('open');
+    });
+
+    /* =========================================
+       4. 오늘의 서연이 운세 (2005.02.07 09:30 양력)
+       사주: 을유년 무인월 임술일 을사시 (일간: 壬水, 일지: 戌土)
+       매일 KST 날짜의 정확한 60갑자 일진을 계산해서 풀이
+       ========================================= */
+    const STEMS = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
+    const BRANCHES = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+
+    // 임수(壬) 일간 기준 10천간별 기운 (0:갑 ~ 9:계)
+    const DAILY_FORTUNE_BY_STEM = [
+      {
+        headline: '입맛도 돌고 기분 전환 잘 되는 날',
+        body: (n) => `${n}, 오늘은 괜히 좋은 아이디어도 떠오르고 소소하게 웃을 일이 생기는 날이래. 너무 빡빡하게 굴지 말고 맛있는 거 챙겨먹으면 운이 더 잘 풀려!`,
+        score: '🍯🍯🍯🍯🍯',
+        color: '연두·민트',
+        snack: '달달한 디저트',
+        tip: '먹고싶은거 먹기'
+      },
+      {
+        headline: '감수성 풍부하고 말 잘 통하는 날',
+        body: (n) => `우리 ${n} 오늘은 생각이 조금 많아질 수도 있는데, 그만큼 센스랑 표현력이 살아나는 날이야. 혼자 꿍해있지 말고 친구들이랑 수다 떨거나 노래 크게 틀어놔!`,
+        score: '🍯🍯🍯🍯',
+        color: '스카이블루',
+        snack: '따뜻한 밀크티',
+        tip: '기분 바로 풀기'
+      },
+      {
+        headline: '뜻밖의 소소한 행운이 톡 들어오는 날',
+        body: (n) => `${n}! 오늘은 여기저기서 기분 좋은 소식이나 작은 득템 운이 있대. 집에만 있기보다 잠깐 산책이라도 나가서 바람 쐬면 컨디션 확 올라갈 거야.`,
+        score: '🍯🍯🍯🍯🍯',
+        color: '코랄핑크',
+        snack: '딸기 디저트',
+        tip: '가볍게 산책하기'
+      },
+      {
+        headline: '차분하게 내 몫 챙기기 딱 좋은 날',
+        body: (n) => `우리 ${n} 오늘 일간이랑 합이 들어서 마음이 꽤 안정되는 날이래! 해야 할 일도 큰 무리 없이 착착 정리되니까 너무 걱정 안 해도 돼.`,
+        score: '🍯🍯🍯🍯🍯',
+        color: '버터옐로우',
+        snack: '바닐라 라떼',
+        tip: '차근차근 하나씩'
+      },
+      {
+        headline: '할 일은 많지만 야무지게 해내는 날',
+        body: (n) => `${n}, 오늘은 해야 될 게 눈에 자꾸 밟혀서 살짝 피곤할 수 있어. 근데 완벽하게 하려고 너무 힘주지 마! 80%만 해도 충분히 잘한 거니까 저녁엔 꼭 쉬어.`,
+        score: '🍯🍯🍯',
+        color: '화이트·아이보리',
+        snack: '따뜻한 국물요리',
+        tip: '욕심 조금 빼기'
+      },
+      {
+        headline: '주변에서 칭찬 듣고 믿음 얻는 날',
+        body: (n) => `우리 ${n} 오늘 은근 깔끔하고 단정한 기운이 도는 날이야. 약속이나 계획 세워둔 거 있으면 순조롭게 굴러갈 거고, 예쁘게 챙겨입고 나가면 기분 더 좋을걸.`,
+        score: '🍯🍯🍯🍯',
+        color: '베이지·크림',
+        snack: '구운 빵·쿠키',
+        tip: '단정하게 챙겨입기'
+      },
+      {
+        headline: '머리 맑아지고 집중력 올라가는 날',
+        body: (n) => `${n}, 오늘은 금 기운이 너를 딱 도와줘서 생각 정리가 잘 되는 날이래! 미뤄뒀던 공부나 할 일 있으면 오늘 건드려보면 의외로 술술 풀릴 거야.`,
+        score: '🍯🍯🍯🍯',
+        color: '실버·그레이',
+        snack: '시원한 아아/차',
+        tip: '미룬 일 하나 끝내기'
+      },
+      {
+        headline: '귀인 운 있고 마음이 편안해지는 날',
+        body: (n) => `우리 ${n} 오늘은 누군가한테 따뜻한 말 듣거나 도움 받기 좋은 날이야. 몸도 마음도 부드럽게 풀리는 날이니까 혼자 애쓰지 말고 편하게 기대도 돼.`,
+        score: '🍯🍯🍯🍯🍯',
+        color: '연보라·크림',
+        snack: '부드러운 케이크',
+        tip: '따뜻하게 쉬어가기'
+      },
+      {
+        headline: '나만의 리듬대로 흔들림 없는 날',
+        body: (n) => `${n}! 오늘은 남 눈치 덜 보고 네가 하고 싶은 대로 움직일수록 잘 풀리는 날이래. 괜히 남이랑 비교하지 말고 네 방식대로 당당하게 보내!`,
+        score: '🍯🍯🍯🍯',
+        color: '네이비·블랙',
+        snack: '매콤한 음식',
+        tip: '내 페이스 지키기'
+      },
+      {
+        headline: '사람 운도 있고 바쁘게 지나가는 날',
+        body: (n) => `우리 ${n} 오늘은 주변에 연락 오거나 신경 쓸 일이 좀 있을 수 있어. 근데 너무 다 맞춰주느라 기 빨리지 말고, 저녁엔 무조건 너 혼자 편하게 쉬는 시간 챙겨!`,
+        score: '🍯🍯🍯',
+        color: '카멜·브라운',
+        snack: '초콜릿·코코아',
+        tip: '지출은 살짝 아끼기'
+      }
+    ];
+
+    function renderSeoyeonFortune() {
+      const kst = getKstNowParts();
+      // 2000-01-01 = 戊午 (index 54)
+      const diffDays = Math.round((Date.UTC(kst.year, kst.month - 1, kst.day) - Date.UTC(2000, 0, 1)) / 86400000);
+      const ganziIdx = ((54 + diffDays) % 60 + 60) % 60;
+      const stemIdx = ganziIdx % 10;
+      const branchIdx = ganziIdx % 12;
+      const iljin = `${STEMS[stemIdx]}${BRANCHES[branchIdx]}일`;
+
+      const base = DAILY_FORTUNE_BY_STEM[stemIdx];
+      let extraBranchNote = '';
+      // 서연이 일지 戌(10)과의 조화 체크
+      if (branchIdx === 3) {
+        extraBranchNote = ' 게다가 오늘 일지가 너랑 딱 잘 맞는 합(卯戌합)이라 하루 종일 기분 좋은 일 하나쯤은 꼭 생길 거야!';
+      } else if (branchIdx === 2 || branchIdx === 6) {
+        extraBranchNote = ' 오늘 기운이 꽤 활기차서 늘어져 있기보다 잠깐이라도 움직이면 훨씬 개운할 거야.';
+      } else if (branchIdx === 11) {
+        extraBranchNote = ' 속으로 든든하게 중심이 잡히는 날이라 마음이 크게 안 흔들릴 거야.';
+      } else if (branchIdx === 4) {
+        extraBranchNote = ' 다만 오늘 작은 변수나 일정 변경이 있을 수 있으니까 여유 있게 움직이면 완벽해!';
+      }
+
+      // 날짜 기반으로 고정된 애칭 선택 (하루 동안 일관되게)
+      const dayNick = NICKNAMES[ganziIdx % NICKNAMES.length];
+
+      document.getElementById('fortuneDateTag').textContent =
+        `${kst.year}.${pad2(kst.month)}.${pad2(kst.day)} (${iljin}) · 2005.02.07 09:30`;
+      document.getElementById('luckScore').textContent = base.score;
+      document.getElementById('fortuneHeadline').textContent = base.headline;
+      document.getElementById('fortuneBody').textContent = base.body(dayNick) + extraBranchNote;
+      document.getElementById('luckyColor').textContent = base.color;
+      document.getElementById('luckySnack').textContent = base.snack;
+      document.getElementById('luckyTip').textContent = base.tip;
+    }
+
+    /* =========================================
+       5. 초기 실행
+       ========================================= */
+    updateCountdown();
+    renderBearStage(currentAutoStage);
+    setBearSpeechForStage(currentAutoStage);
+    drawRandomPhrase();
+    startAutoFlow();
+    renderSaved();
+    renderSeoyeonFortune();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
