@@ -1,0 +1,2 @@
+# seoyeon-bear
+rilakkuma-home
